@@ -67,6 +67,24 @@ Customers pay with Zelle at pickup or delivery. Card payment is switched off: th
 To switch it on, add the `card` option to `pays` in both `functions/_lib/shop.js` and `web/config.js`, then create a Stripe Payment Link per pack, then paste it into the pack's "Stripe link" in the admin Stock tab.
 "Pay now by card" only appears for packs that have a link.
 
+## Feed the shrimp (tips)
+
+`/feed/` lets viewers tip through Ko-fi to claim one of the day's food portions. A tip never adds food. Settings and limits are in `functions/_lib/feeding.js`.
+You drop the food by hand, then press "I dropped the food" in the admin Feeding tab. Tests: `node --test`.
+
+YouTube, Twitch and TikTok tips are added by hand in the Feeding tab. They share the same queue and daily limit.
+
+To finish switching it on after a deploy:
+
+1. In Ko-fi, open Webhooks. Set the address to `https://<your site>/api/kofi` and copy the verification token.
+2. In Cloudflare Pages > Settings > Variables and Secrets, add the token as the secret `KOFI_TOKEN`, then retry the deployment. The tip button stays hidden until this is set.
+3. Send a test from Ko-fi's webhook page, check it in the admin Feeding tab, then remove it there.
+4. In OBS, add `https://<your site>/feed/overlay/` as a Browser source, 1920 x 1080. Add `?for=twitch`, `?for=youtube` or `?for=tiktok` for one platform's own alerts.
+5. Tick "Stream is on" while you are live.
+6. When tips work, remove the `noindex` line from `web/feed/index.html` and add `/feed/` to the sitemap.
+
+The database tables are created by themselves on first use.
+
 ## Status
 
 - [x] Shop site with order flow

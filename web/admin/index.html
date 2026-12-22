@@ -33,6 +33,7 @@
     <button type="button" class="pill" role="tab" data-tab="orders" aria-selected="true">Orders</button>
     <button type="button" class="pill" role="tab" data-tab="stock" aria-selected="false">Stock</button>
     <button type="button" class="pill" role="tab" data-tab="feedback" aria-selected="false">Feedback</button>
+    <button type="button" class="pill" role="tab" data-tab="feed" aria-selected="false">Feeding</button>
   </div>
 
   <section id="tab-orders" role="tabpanel">
@@ -57,7 +58,25 @@
     <p class="muted" id="fb-meta"></p>
     <div id="feedback" class="list"></div>
   </section>
+
+  <section id="tab-feed" role="tabpanel" hidden>
+    <p><strong id="feed-today"></strong> <span class="muted" id="feed-setup"></span></p>
+    <div class="row" style="margin-bottom:16px">
+      <button type="button" class="btn btn-sm" id="feed-finish">Feed the rest of today's food</button>
+      <button type="button" class="btn btn-outline btn-sm" id="feed-undo">Undo last</button>
+      <button type="button" class="btn btn-outline btn-sm" id="feed-test">Add a test tip</button>
+      <label class="inline"><input type="checkbox" id="feed-live"> Stream is on</label>
+      <label class="inline"><input type="checkbox" id="feed-paused"> Pause tips</label>
+    </div>
+    <form class="row" id="feed-add" style="margin-bottom:16px">
+      <label class="inline">Tip from <select id="feed-source" class="pill"><option value="youtube">YouTube</option><option value="twitch">Twitch</option><option value="tiktok">TikTok</option></select></label>
+      <input id="feed-name" class="pill" maxlength="60" placeholder="Viewer's name" aria-label="Viewer's name" required>
+      <button class="btn btn-outline btn-sm">Add to queue</button>
+    </form>
+    <div id="feed-queue" class="list"></div>
+  </section>
 </main>
 <script src="admin.js"></script>
+<script src="feeding.js"></script>
 </body>
 </html>

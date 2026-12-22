@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Stream alert · Your Buddy</title>
+<!-- Add this page to OBS as a Browser source, 1920 x 1080. The background is see-through. -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600&family=Gabarito:wght@700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: Figtree, system-ui, sans-serif; font-weight: 600; color: #FFFFFF; font-size: min(1.7vw, 3vh); }
+  #bar { position: absolute; left: 2.5vw; bottom: 4vh; display: flex; align-items: center; gap: 1em; padding: .7em 1.2em; border-radius: 999px; background: #0B1033; }
+  #pips { display: flex; gap: .4em; }
+  #pips i { width: 1.7em; height: .75em; border-radius: 999px; border: .13em solid #C9F24B; box-sizing: border-box; }
+  #pips i.fed { background: #C9F24B; }
+  #alert { position: absolute; left: 2.5vw; bottom: 15vh; max-width: 60vw; padding: .8em 1.2em; border-radius: 1em; background: #C9F24B; color: #0B1033; opacity: 0; transform: translateY(1em); transition: opacity .4s, transform .4s; }
+  #alert.on { opacity: 1; transform: none; }
+  #alert b { display: block; font-family: Gabarito, system-ui, sans-serif; font-size: 2em; line-height: 1.1; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div id="alert" role="status"><b id="who"></b><span id="what"></span></div>
+<div id="bar" hidden><span>Fed today</span><span id="pips"></span><span id="next"></span></div>
+<script src="overlay.js"></script>
+</body>
+</html>

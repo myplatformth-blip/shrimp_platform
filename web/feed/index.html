@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Remove this line and add /feed/ to sitemap.xml when tips go live. -->
+<meta name="robots" content="noindex">
+<title>Feed the shrimp live · Your Buddy</title>
+<meta name="description" content="Tip to drop a small portion of food for our Blue Dream shrimp in Burbank.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="feed.css">
+</head>
+<body>
+<header class="wrap header">
+  <a class="brand" href="../">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14c2-6 9-9 15-6"/><path d="M19 8c1 3-1 7-5 9-3 1.5-6 1-8-1"/><path d="M6 16l-3 3M9 17l-1 4"/><circle cx="17" cy="9" r="1"/></svg>
+    <span>Your Buddy</span>
+  </a>
+  <nav class="nav"><a href="../#shop">Shop</a><a href="../care/">Shrimp care</a></nav>
+</header>
+<main>
+  <section class="wrap feed">
+    <div class="screen" id="screen">
+      <img src="../assets/group.jpg" width="1280" height="720" alt="Several deep-blue shrimp gathered on green stem plants">
+      <p class="off" id="off">The camera is off right now</p>
+    </div>
+    <div class="feed-side">
+      <h1>Feed the shrimp</h1>
+      <p class="lead" id="intro">Your tip drops one small portion of food into our Burbank tank.</p>
+      <div class="pips" id="pips" role="img"></div>
+      <p class="left" id="left" aria-live="polite">Checking today's food…</p>
+      <a class="btn btn-block" id="tip" hidden target="_blank" rel="noopener"></a>
+      <p class="muted" id="note" hidden></p>
+      <p class="watch"><a href="https://www.youtube.com/@YourBuddyShrimp" target="_blank" rel="noopener">Watch us on YouTube</a></p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap feed-lists">
+      <div><h2>Waiting to feed</h2><ol id="queue"></ol></div>
+      <div><h2>Just fed</h2><ul id="recent"></ul></div>
+    </div>
+  </section>
+  <section class="wrap feed-how">
+    <h2>Why there's a daily limit</h2>
+    <p class="lead">Leftover food spoils the water, so the shrimp get the same small amount every feeding day, split into portions. A tip picks who feeds them, and never adds extra food. If a day is full, your portion waits for the next one. Portions nobody claims are fed too, so the shrimp never miss a meal.</p>
+    <p class="muted">Each tip claims one portion, whatever the amount. Tips support the tank and the stream. They aren't charitable donations and don't pay for a shrimp order. The name you enter with your tip may appear here and on the stream.</p>
+  </section>
+</main>
+<footer class="footer"><div class="wrap row between"><span><strong>Your Buddy</strong> · Burbank, CA</span><a href="../" style="color:#FFFFFF">Visit the shop</a></div></footer>
+<script src="feed.js"></script>
+</body>
+</html>

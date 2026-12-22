@@ -162,7 +162,7 @@
   // ---- Tabs and refresh ----
   document.querySelectorAll('[role="tab"]').forEach((t) => t.addEventListener('click', () => {
     document.querySelectorAll('[role="tab"]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-    ['orders', 'stock', 'feedback'].forEach((n) => { $('#tab-' + n).hidden = n !== t.dataset.tab; });
+    ['orders', 'stock', 'feedback', 'feed'].forEach((n) => { $('#tab-' + n).hidden = n !== t.dataset.tab; });
   }));
   $('#show-all').addEventListener('change', () => loadOrders().catch(showError));
 
