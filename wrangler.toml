@@ -6,4 +6,4 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "shrimp_shop"
 # Replace with the id printed by: npx wrangler d1 create shrimp_shop
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "d785eba8-f0dd-4a12-8029-a9f2488f7a8e"
