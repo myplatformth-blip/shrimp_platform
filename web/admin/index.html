@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Buddy · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="wrap header">
+  <a class="brand" href="../">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14c2-6 9-9 15-6"/><path d="M19 8c1 3-1 7-5 9-3 1.5-6 1-8-1"/><path d="M6 16l-3 3M9 17l-1 4"/><circle cx="17" cy="9" r="1"/></svg>
+    <span>Your Buddy · Admin</span>
+  </a>
+  <button type="button" class="btn btn-outline btn-sm" id="refresh">Refresh</button>
+</header>
+
+<main class="wrap admin">
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <section class="stats" aria-label="Summary">
+    <div><small>Open orders</small><b id="st-open">–</b></div>
+    <div><small>Picked up this month</small><b id="st-month">–</b></div>
+    <div><small>Revenue this month</small><b id="st-rev">–</b></div>
+    <div><small>Avg rating</small><b id="st-rating">–</b></div>
+  </section>
+
+  <div class="row tabs" role="tablist">
+    <button type="button" class="pill" role="tab" data-tab="orders" aria-selected="true">Orders</button>
+    <button type="button" class="pill" role="tab" data-tab="stock" aria-selected="false">Stock</button>
+    <button type="button" class="pill" role="tab" data-tab="feedback" aria-selected="false">Feedback</button>
+  </div>
+
+  <section id="tab-orders" role="tabpanel">
+    <div class="row" style="margin-bottom:16px">
+      <label class="inline"><input type="checkbox" id="show-all"> Show finished and cancelled orders</label>
+    </div>
+    <div id="orders" class="list"></div>
+  </section>
+
+  <section id="tab-stock" role="tabpanel" hidden>
+    <p class="muted">Change price or stock and press Save on that row. Set stock to 0 to show "Sold out"; untick Visible to hide a pack.</p>
+    <div class="table-box">
+      <table class="stock">
+        <thead><tr><th>ID</th><th>Label</th><th>Name</th><th>Description</th><th>Price $</th><th>Stock</th><th>Order</th><th>Visible</th><th>Stripe link</th><th></th></tr></thead>
+        <tbody id="stock-rows"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn btn-outline btn-sm" id="add-pack" style="margin-top:16px">Add a pack</button>
+  </section>
+
+  <section id="tab-feedback" role="tabpanel" hidden>
+    <p class="muted" id="fb-meta"></p>
+    <div id="feedback" class="list"></div>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

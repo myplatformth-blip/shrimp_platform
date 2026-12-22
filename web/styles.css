@@ -104,3 +104,4 @@ img { display: block; max-width: 100%; }
 
 .footer { background: var(--ink); color: #C9D6E4; padding: 32px 0; font-size: 15px; }
 .footer strong { color: var(--white); }
+.fields label[hidden] { display: none; }

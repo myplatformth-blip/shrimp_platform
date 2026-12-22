@@ -1,14 +1,16 @@
 (function () {
   'use strict';
-  const C = window.SHOP_CONFIG;
+  const FALLBACK = window.SHOP_CONFIG;
+  let C = FALLBACK;      // replaced by live data from /api/shop when available
+  let live = false;
   const $ = (sel) => document.querySelector(sel);
   const money = (n) => '$' + n;
+  const state = { product: null, qty: 1, method: 'pickup', slot: null, pay: 'later' };
 
-  const firstInStock = C.products.find((p) => p.stock > 0) || C.products[0];
-  const state = { product: firstInStock.id, qty: 1, method: 'pickup', slot: C.slots[0].id, pay: 'later' };
-
-  const product = () => C.products.find((p) => p.id === state.product);
-  const label = (list, id) => list.find((o) => o.id === id).label;
+  const product = () => C.products.find((p) => p.id === state.product) || C.products[0];
+  const label = (list, id) => (list.find((o) => o.id === id) || list[0]).label;
+  // "Pay now by card" only shows when that pack has a Stripe Payment Link.
+  const pays = () => C.pays.filter((o) => o.id !== 'card' || (product() && product().paymentLink));
   const totals = () => {
     const sub = product().price * state.qty;
     const fee = state.method === 'delivery' ? C.deliveryFee : 0;
@@ -20,6 +22,14 @@
     if (cls) e.className = cls;
     if (text !== undefined) e.textContent = text;
     return e;
+  }
+
+  function pickDefaults() {
+    if (!C.products.length) return;
+    const current = C.products.find((p) => p.id === state.product && p.stock > 0);
+    state.product = (current || C.products.find((p) => p.stock > 0) || C.products[0]).id;
+    if (!C.slots.some((s) => s.id === state.slot)) state.slot = C.slots[0].id;
+    state.qty = Math.max(1, Math.min(state.qty, product().stock));
   }
 
   function renderProducts() {
@@ -67,21 +77,45 @@
     $('#s-sub').textContent = money(t.sub);
     $('#s-fee').textContent = t.fee ? money(t.fee) : 'Free';
     $('#s-total').textContent = money(t.total);
-    $('#submit').textContent = state.pay === 'card'
+    $('#address-field').hidden = state.method !== 'delivery';
+    const soldOut = product().stock <= 0;
+    $('#submit').disabled = soldOut;
+    $('#submit').textContent = soldOut ? 'Sold out' : state.pay === 'card'
       ? 'Pay ' + money(t.total) + ' and reserve'
       : 'Reserve for ' + label(C.slots, state.slot);
   }
 
   function render() {
+    if (!C.products.length) {
+      $('#products').replaceChildren(el('p', 'sub', 'New shrimp are growing. Check back soon!'));
+      $('#order').hidden = true;
+      return;
+    }
+    $('#order').hidden = false;
+    if (!pays().some((o) => o.id === state.pay)) state.pay = 'later';
     renderProducts();
     renderPills('method', C.methods);
     renderPills('slot', C.slots);
-    renderPills('pay', C.pays);
+    renderPills('pay', pays());
     renderSummary();
   }
 
+  async function loadLive() {
+    if (!FALLBACK.api) return;
+    try {
+      const res = await fetch(FALLBACK.api + '/shop', { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      C = await res.json();
+      live = true;
+      pickDefaults();
+      render();
+    } catch (e) {
+      console.info('Live shop data not available, showing fallback.', e);
+    }
+  }
+
   $('#inc').addEventListener('click', () => {
-    state.qty = Math.min(state.qty + 1, C.maxPacksPerOrder, product().stock);
+    state.qty = Math.min(state.qty + 1, C.maxPacksPerOrder, Math.max(1, product().stock));
     renderSummary();
   });
   $('#dec').addEventListener('click', () => { state.qty = Math.max(state.qty - 1, 1); renderSummary(); });
@@ -89,54 +123,61 @@
   $('#order-form').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const form = ev.target;
-    const name = form.elements.namedItem("name").value.trim();
-    const phone = form.elements.namedItem("phone").value.trim();
+    const field = (n) => form.elements.namedItem(n).value.trim();
+    const name = field('name');
+    const phone = field('phone');
+    const address = field('address');
     const err = $('#error');
-    if (!name || phone.replace(/\D/g, '').length < 10) {
-      err.textContent = 'Please add your name and a 10-digit phone number so we can text you the pickup spot.';
-      err.hidden = false;
-      return;
-    }
+    const fail = (msg) => { err.textContent = msg; err.hidden = false; };
+
+    if (!name || phone.replace(/\D/g, '').length < 10) return fail('Please add your name and a 10-digit phone number so we can text you.');
+    if (state.method === 'delivery' && address.length < 6) return fail('Please add the delivery address.');
     err.hidden = true;
 
     const t = totals();
     const order = {
-      product: state.product, productName: product().name, qty: state.qty,
-      method: state.method, slot: state.slot, slotLabel: label(C.slots, state.slot),
-      pay: state.pay, total: t.total, name, phone, createdAt: new Date().toISOString()
+      product: state.product, qty: state.qty, method: state.method, slot: state.slot,
+      pay: state.pay, name, phone, address
     };
 
     const btn = $('#submit');
     btn.disabled = true;
+    let result = { id: '', total: t.total, paymentLink: product().paymentLink || '' };
     try {
-      if (C.orderEndpoint) {
-        const res = await fetch(C.orderEndpoint, {
+      if (live) {
+        const res = await fetch(FALLBACK.api + '/orders', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order)
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          btn.disabled = false;
+          if (res.status === 409) loadLive();
+          return fail(data.error || 'Sorry, we could not save your reservation. Please try again or text us.');
+        }
+        result = data;
       } else {
         console.info('Demo mode, order not saved:', order);
       }
     } catch (e) {
-      err.textContent = 'Sorry, we could not save your reservation. Please try again or text us.';
-      err.hidden = false;
       btn.disabled = false;
-      return;
+      return fail('Sorry, we could not save your reservation. Please try again or text us.');
     }
     btn.disabled = false;
 
-    if (state.pay === 'card' && product().paymentLink) {
-      window.location.href = product().paymentLink;
+    if (state.pay === 'card' && result.paymentLink) {
+      window.location.href = result.paymentLink;
       return;
     }
 
     $('#done-title').textContent = "You're booked, " + name + '!';
-    $('#done-summary').textContent = state.qty + ' × ' + product().name + ', ' +
-      (state.method === 'delivery' ? 'delivery' : 'pickup') + ', ' + order.slotLabel +
-      '. Total ' + money(t.total) + ', ' + (state.pay === 'card' ? 'paid by card' : 'pay at pickup') + '.';
+    $('#done-summary').textContent = (result.id ? 'Order ' + result.id + ': ' : '') +
+      state.qty + ' × ' + product().name + ', ' +
+      (state.method === 'delivery' ? 'delivery' : 'pickup') + ', ' + label(C.slots, state.slot) +
+      '. Total ' + money(result.total) + ', pay at pickup.';
     $('#form-body').hidden = true;
     $('#done').hidden = false;
     $('#done').scrollIntoView();
+    loadLive();
   });
 
   $('#again').addEventListener('click', () => {
@@ -147,5 +188,7 @@
     render();
   });
 
+  pickDefaults();
   render();
+  loadLive();
 })();

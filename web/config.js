@@ -1,4 +1,6 @@
-// Shop settings. Edit this file to change products, prices, stock and time slots.
+// Fallback shop settings, used only when the live API (/api/shop) is not reachable,
+// e.g. when opening index.html straight from disk. Live products and stock are edited
+// on the /admin page; slots and fees live in functions/_lib/shop.js.
 window.SHOP_CONFIG = {
   deliveryFee: 5,          // USD, for delivery within 10 miles
   maxPacksPerOrder: 5,
@@ -32,6 +34,6 @@ window.SHOP_CONFIG = {
     { id: 'card',  label: 'Pay now by card' }
   ],
 
-  // Where reservations are sent (JSON POST). Empty = demo mode: nothing is saved.
-  orderEndpoint: ''
+  // Live API. Set to '' to run in demo mode where nothing is saved.
+  api: '/api'
 };
