@@ -144,7 +144,7 @@
     btn.disabled = true;
     let result = { id: '', total: t.total, paymentLink: product().paymentLink || '' };
     try {
-      if (live) {
+      if (FALLBACK.api) {
         const res = await fetch(FALLBACK.api + '/orders', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order)
         });
