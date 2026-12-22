@@ -47,35 +47,19 @@ img { display: block; max-width: 100%; }
 .btn-block { width: 100%; min-height: 52px; font-size: 17px; }
 .btn:disabled { opacity: .6; cursor: wait; }
 
-/* Home: the header sits on top of a full-width slideshow. */
+/* Home: the header sits on top of a full-width photo. */
 .home .header { position: absolute; inset: 0 0 auto; z-index: 2; }
 .home .brand, .home .brand svg, .home .nav a:not(.btn) { color: var(--white); }
 .home .nav a:not(.btn):hover { color: var(--lime); }
 .home .nav .btn { background: var(--lime); border-color: var(--lime); color: var(--ink); }
 .home .nav .btn:hover { background: var(--white); border-color: var(--white); }
-.hero { position: relative; color: var(--white); }
-.hero::before { content: ''; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; pointer-events: none; background: linear-gradient(rgba(11, 16, 51, .82), rgba(11, 16, 51, .66) 50%, rgba(11, 16, 51, 0)); }
-.intro::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(11, 16, 51, .72), rgba(11, 16, 51, .5) 45%, rgba(11, 16, 51, .1) 80%); }
-.hero-text { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; height: 100%; padding-top: 104px; padding-bottom: 72px; }
-.hero-text h1, .hero-text .h1 { max-width: 13em; margin: 0 0 20px; font-family: var(--display); font-size: clamp(40px, 6vw, 80px); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
-.hero-text .lead { color: var(--white); }
-
-.carousel { position: relative; display: flex; min-width: 0; background: var(--ink); }
-.track { flex: 1; min-width: 0; display: flex; min-height: clamp(540px, 50vw, 780px); margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.track::-webkit-scrollbar { display: none; }
-.track:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
-.slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-.slide img, .slide video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.caption { position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 236px); margin: 0; padding: 8px 14px; border-radius: 12px; background: var(--ink); color: var(--white); font-size: 14px; line-height: 1.35; }
-.controls { position: absolute; z-index: 3; right: 16px; bottom: 16px; display: flex; align-items: center; padding: 0 14px 0 4px; border-radius: 999px; background: var(--ink); color: var(--white); }
-.controls[hidden] { display: none; }
-.ctl { width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 999px; background: none; color: inherit; cursor: pointer; }
-.ctl:hover { color: var(--lime); }
-.ctl:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; }
-.ctl svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.i-play, .paused .i-pause { display: none; }
-.paused .i-play { display: inline; }
-.count { min-width: 34px; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+.hero { position: relative; display: flex; min-height: clamp(560px, 50vw, 780px); overflow: hidden; background: #16330A; color: var(--white); }
+/* Wider than the page, so the shrimp sit to the right of the headline. */
+.hero img { position: absolute; top: 0; left: 0; width: 130%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(11, 16, 51, .75), rgba(11, 16, 51, .55) 70px, rgba(11, 16, 51, 0) 160px), linear-gradient(90deg, rgba(11, 16, 51, .8), rgba(11, 16, 51, .6) 40%, rgba(11, 16, 51, 0) 68%); }
+.hero-text { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; padding-top: 112px; padding-bottom: 56px; }
+.hero-text h1 { max-width: 8.4em; font-size: clamp(40px, 5.6vw, 76px); }
+.hero-text .lead { max-width: min(480px, 46vw); color: var(--white); }
 
 .eyebrow { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--green); }
 .eyebrow.light { color: var(--lime); }
@@ -164,11 +148,10 @@ img { display: block; max-width: 100%; }
   .nav { display: contents; }
   .nav a { order: 2; font-size: 15px; font-weight: 500; }
   .nav .btn { order: 1; font-weight: 600; }
-  .intro::before { background: rgba(11, 16, 51, .6); }
-  .hero-text { justify-content: flex-end; padding-top: 120px; padding-bottom: 84px; }
-  .hero-text .lead { font-size: 17px; margin-bottom: 24px; }
-  .track { min-height: 600px; }
+  .hero { min-height: 660px; }
+  .hero img { width: 100%; object-position: 47% 50%; }
+  .hero::before { background: linear-gradient(rgba(11, 16, 51, .8), rgba(11, 16, 51, .6) 90px, rgba(11, 16, 51, .1) 150px, rgba(11, 16, 51, .72) 55%, rgba(11, 16, 51, .85)); }
+  .hero-text { justify-content: flex-end; padding-top: 230px; padding-bottom: 36px; }
+  .hero-text .lead { max-width: none; font-size: 17px; margin-bottom: 24px; }
   .panel { padding: 24px 20px; }
-  .caption { left: 10px; bottom: 66px; max-width: calc(100% - 20px); }
-  .controls { right: 10px; bottom: 10px; }
 }

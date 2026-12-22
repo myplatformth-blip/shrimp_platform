@@ -55,10 +55,10 @@ Opening `web/index.html` straight from disk shows the shop in demo mode (from `w
 - When you move to your own domain, replace `https://shrimp-platform.pages.dev` in `web/index.html`, `web/care/index.html`, `web/robots.txt` and `web/sitemap.xml`.
 - The pickup address must stay out of all public pages, including the structured data in `web/index.html`.
 
-## Photos and video
+## Photos
 
-The home page carousel is the list in `web/index.html` under `id="carousel"`; add a slide by copying an `<li>`.
-Files are in `web/assets/`. Keep photos about 1280 px wide and videos short, silent and under 3 MB.
+The home page shows one large photo, `web/assets/group.jpg`, behind the headline.
+Files are in `web/assets/`; keep photos about 1280 px wide or larger. Originals are in `photos/`.
 Pack photos are matched to pack IDs in `PACK_PHOTOS` in `web/app.js`.
 
 ## Payments
