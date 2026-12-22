@@ -48,7 +48,7 @@ img { display: block; max-width: 100%; }
 .btn:disabled { opacity: .6; cursor: wait; }
 
 /* Home: the header sits on top of a full-width photo. */
-.home .header { position: absolute; inset: 0 0 auto; z-index: 2; }
+.home .header { position: absolute; inset: 0 0 auto; z-index: 3; }
 .home .brand, .home .brand svg, .home .nav a:not(.btn) { color: var(--white); }
 .home .nav a:not(.btn):hover { color: var(--lime); }
 .home .nav .btn { background: var(--lime); border-color: var(--lime); color: var(--ink); }
