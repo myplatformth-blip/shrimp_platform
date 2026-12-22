@@ -8,8 +8,8 @@
   const state = { product: null, qty: 1, method: 'pickup', slot: null, pay: 'later' };
 
   // Photo for each pack ID; packs added later in admin get the default.
-  const PACK_PHOTOS = { p10: 'assets/shell.jpg', p20: 'assets/colony.jpg', bundle: 'assets/plants.jpg' };
-  const DEFAULT_PHOTO = 'assets/group.jpg';
+  const PACK_PHOTOS = { p10: 'assets/shell.jpg', p20: 'assets/group.jpg', bundle: 'assets/plants.jpg' };
+  const DEFAULT_PHOTO = 'assets/colony.jpg';
 
   const product = () => C.products.find((p) => p.id === state.product) || C.products[0];
   const label = (list, id) => (list.find((o) => o.id === id) || list[0]).label;

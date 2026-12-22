@@ -12,10 +12,19 @@
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PHOTO_MS = 5000;
   const VIDEO_MS = 12000;
+  const INTRO_MS = 8000;   // first slide carries the headline, so give time to read
 
   // A copy of the first slide at the end lets the loop keep moving forward.
   const copy = slides[0].cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
+  copy.inert = true;
+  const title = copy.querySelector('h1');      // keep a single h1 on the page
+  if (title) {
+    const p = document.createElement('p');
+    p.className = 'h1';
+    p.textContent = title.textContent;
+    title.replaceWith(p);
+  }
   track.append(copy);
 
   let playing = !calm;
@@ -39,7 +48,7 @@
   function schedule() {
     clearTimeout(timer);
     if (!playing || held || document.hidden) return;
-    timer = setTimeout(next, slides[current].contains(video) ? VIDEO_MS : PHOTO_MS);
+    timer = setTimeout(next, current === 0 ? INTRO_MS : slides[current].contains(video) ? VIDEO_MS : PHOTO_MS);
   }
 
   // The host does not support partial downloads, which Safari needs to stream a video,
