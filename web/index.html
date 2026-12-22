@@ -3,10 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Buddy · Blue Dream shrimp, home-bred in Burbank</title>
-<meta name="description" content="Hand-picked Blue Dream Neocaridina shrimp, bred in Burbank, CA. Reserve online and pick up locally.">
+<title>Blue Dream Shrimp for Sale in Burbank, Los Angeles | Your Buddy</title>
+<meta name="description" content="Home-bred Blue Dream Neocaridina shrimp for planted tanks. Reserve online, pick up in Burbank, or get delivery within 10 miles. No shipping, no overnight fees.">
+<link rel="canonical" href="https://shrimp-platform.pages.dev/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Your Buddy">
+<meta property="og:title" content="Blue Dream Shrimp for Sale in Burbank, Los Angeles | Your Buddy">
+<meta property="og:description" content="Home-bred Blue Dream Neocaridina shrimp for planted tanks. Reserve online, pick up in Burbank, or get delivery within 10 miles. No shipping, no overnight fees.">
+<meta property="og:url" content="https://shrimp-platform.pages.dev/">
+<meta property="og:image" content="https://shrimp-platform.pages.dev/assets/shell.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<!-- General area only: the pickup address is never published. No prices here, because live prices are in the database. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PetStore",
+  "@id": "https://shrimp-platform.pages.dev/#shop",
+  "name": "Your Buddy",
+  "url": "https://shrimp-platform.pages.dev/",
+  "image": "https://shrimp-platform.pages.dev/assets/shell.jpg",
+  "description": "Home-bred Blue Dream Neocaridina shrimp, by reservation. Pickup in East Burbank or delivery within 10 miles.",
+  "telephone": "+1-818-960-9642",
+  "address": { "@type": "PostalAddress", "addressLocality": "Burbank", "addressRegion": "CA", "postalCode": "91501", "addressCountry": "US" },
+  "areaServed": ["Burbank", "Glendale", "North Hollywood", "Studio City", "Los Angeles"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,38 +44,65 @@
   <nav class="nav">
     <a href="#shop">Shop</a>
     <a href="#how">How pickup works</a>
-    <a href="#care">Shrimp care</a>
+    <a href="/care/">Shrimp care</a>
     <a class="btn btn-sm" href="#order">Order now</a>
   </nav>
 </header>
 
 <main id="top">
-<section class="wrap hero">
+<section class="hero">
   <div class="hero-text">
-    <p class="eyebrow">Home-bred in Burbank, CA</p>
-    <h1>Deep-blue shrimp, ready for your tank today.</h1>
-    <p class="lead">Blue Dream Neocaridina raised in a planted tank in Burbank. Hand-picked for color, bagged on the spot, and picked up locally, with no shipping stress.</p>
+    <h1>Blue Dream shrimp, bred in Burbank for your tank.</h1>
+    <p class="lead">Raised in our own planted tank and hand-picked for color. Reserve online, then pick them up nearby. They never see a shipping box.</p>
     <div class="row">
-      <a class="btn" href="#order">Reserve shrimp for pickup</a>
-      <a class="btn btn-outline" href="#shop">See what's in stock</a>
+      <a class="btn btn-lime" href="#order">Reserve shrimp</a>
+      <a class="btn btn-ghost" href="#shop">See what's in stock</a>
     </div>
   </div>
-  <div class="hero-photos">
-    <img class="wide" src="assets/closeup.jpg" alt="Close-up of a Blue Dream shrimp">
-    <img src="assets/colony.jpg" alt="The shrimp colony on white gravel">
-    <img src="assets/plants.jpg" alt="Shrimp among live plants">
+  <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Photos and video of our shrimp">
+    <ul class="track" tabindex="0">
+      <li class="slide">
+        <img src="assets/shell.jpg" width="1280" height="720" fetchpriority="high" alt="A Blue Dream shrimp standing on a white shell">
+        <p class="caption">Blue Dream on a shell</p>
+      </li>
+      <li class="slide">
+        <img src="assets/group.jpg" width="1280" height="720" loading="lazy" alt="Several deep-blue shrimp gathered on green stem plants">
+        <p class="caption">The colony on its favorite plants</p>
+      </li>
+      <li class="slide">
+        <video data-src="assets/colony.mp4" poster="assets/colony-poster.jpg" muted loop playsinline preload="none" aria-label="Video of the shrimp colony moving over white gravel"></video>
+        <p class="caption">Video: the colony at home in Burbank</p>
+      </li>
+      <li class="slide">
+        <img src="assets/closeup.jpg" width="1280" height="720" loading="lazy" alt="Close-up of a deep-blue Blue Dream Neocaridina shrimp">
+        <p class="caption">Out for a walk</p>
+      </li>
+      <li class="slide">
+        <img src="assets/plants.jpg" width="1280" height="720" loading="lazy" alt="A blue shrimp grazing among live plants">
+        <p class="caption">Grazing in the plants</p>
+      </li>
+    </ul>
+    <div class="controls" hidden>
+      <button type="button" class="ctl" data-act="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="ctl" data-act="toggle" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M9 6l9 6-9 6z"/></svg></button>
+      <button type="button" class="ctl" data-act="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="count" aria-hidden="true"></span>
+    </div>
   </div>
 </section>
 
 <section id="shop" class="band">
   <div class="wrap">
     <h2>In stock</h2>
-    <p class="sub">Pick a pack below, then choose a pickup time.</p>
-    <div class="cards" id="products"></div>
+    <p class="sub">Choose a pack, then pick a time. Stock is live.</p>
+    <div class="cards" id="products">
+      <!-- Replaced by app.js with live stock; this text is for visitors and crawlers without JavaScript. -->
+      <p class="sub">Packs of 10 or 20 Blue Dream shrimp, and a starter bundle of 10 shrimp with live plants.</p>
+    </div>
   </div>
 </section>
 
-<section id="order" class="wrap order">
+<section id="order" class="order-band"><div class="wrap order">
   <form class="panel" id="order-form" novalidate>
     <div id="form-body">
       <h2>Reserve your shrimp</h2>
@@ -97,9 +150,9 @@
     <div class="line"><span>Shrimp</span><span id="s-sub"></span></div>
     <div class="line"><span>Delivery</span><span id="s-fee"></span></div>
     <div class="line total"><span>Total</span><span id="s-total"></span></div>
-    <p class="summary-note">Live arrival guaranteed at handoff. Sales tax included.</p>
+    <p class="summary-note">Live arrival guaranteed at handoff. Sales tax included. Nothing to pay until you have your shrimp.</p>
   </aside>
-</section>
+</div></section>
 
 <section id="how" class="band">
   <div class="wrap">
@@ -107,22 +160,36 @@
     <ol class="steps">
       <li><span class="num">1</span><strong>Reserve online</strong><span>Pick your pack and a time slot. No payment needed to hold it.</span></li>
       <li><span class="num">2</span><strong>We hand-pick</strong><span>Shrimp are caught and bagged with tank water and air right before you arrive.</span></li>
-      <li><span class="num">3</span><strong>Pick up in East Burbank</strong><span>We text you the exact address after you book. Delivery available within 10 miles of Burbank.</span></li>
-      <li><span class="num">4</span><strong>Acclimate at home</strong><span>Follow the printed guide in your bag. Questions? Text us anytime.</span></li>
+      <li><span class="num">3</span><strong>Pick up in East Burbank</strong><span>We text you the exact address after you book. Pay with Zelle when you have your shrimp. We also deliver within 10 miles for $5.</span></li>
+      <li><span class="num">4</span><strong>Settle them in</strong><span>Follow the printed guide in your bag. Questions? Text us anytime.</span></li>
     </ol>
   </div>
 </section>
 
-<section id="care" class="wrap care">
-  <div>
-    <h2>Shrimp care basics</h2>
+<section id="care" class="care">
+  <img src="assets/group.jpg" width="1280" height="720" loading="lazy" alt="Deep-blue shrimp climbing through green stem plants">
+  <div class="care-text">
+    <h2>Easy to keep, fun to watch</h2>
     <p class="lead">Blue Dreams are hardy and great for beginners. They graze on algae and biofilm, breed on their own, and do best in a cycled, planted tank without large fish.</p>
+    <dl class="facts">
+      <div><dt>Species</dt><dd>Neocaridina davidi</dd></div>
+      <div><dt>Raised in</dt><dd>20 gal planted tank</dd></div>
+      <div><dt>Temperature</dt><dd>68–78°F</dd></div>
+      <div><dt>Best started with</dt><dd>10 or more</dd></div>
+    </dl>
+    <a class="btn btn-lime" href="/care/">Read the full care guide</a>
   </div>
-  <div class="params">
-    <div><small>Our tank</small><b>20 gal, planted</b></div>
-    <div><small>Species</small><b>Neocaridina davidi</b></div>
-    <div><small>Bred in</small><b>Burbank, CA</b></div>
-    <div><small>Pickup</small><b>East Burbank</b></div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap faq">
+    <h2>Good to know</h2>
+    <div>
+      <details open><summary>How do I pay?</summary><p>With Zelle, when you pick up your shrimp or when we deliver them. You don't pay anything to reserve.</p></details>
+      <details><summary>Where is pickup?</summary><p>In East Burbank, 91501. We text you the exact address after you book.</p></details>
+      <details><summary>Can I use Burbank tap water?</summary><p>Often, but treat it for chloramine and test it first, because it runs hard. The <a href="/care/">care guide</a> explains how.</p></details>
+      <details><summary>Can they live with fish?</summary><p>Small peaceful fish and snails are fine. Almost any fish will eat baby shrimp, so keep a shrimp-only tank if you want the colony to grow.</p></details>
+    </div>
   </div>
 </section>
 </main>
@@ -136,5 +203,6 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="carousel.js"></script>
 </body>
 </html>

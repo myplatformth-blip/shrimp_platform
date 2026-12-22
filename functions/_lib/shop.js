@@ -13,9 +13,10 @@ export const SHOP = {
     { id: 'sun-am', label: 'Sun 10–12' },
     { id: 'wed-pm', label: 'Wed 6–8 pm' }
   ],
+  // Card payment is off for now. To bring it back, add { id: 'card', label: 'Pay now by card' }
+  // here and in web/config.js; it then shows for packs that have a Stripe link.
   pays: [
-    { id: 'later', label: 'Pay at pickup (cash, Venmo, Zelle)' },
-    { id: 'card',  label: 'Pay now by card' }
+    { id: 'later', label: 'Zelle at pickup or delivery' }
   ]
 };
 

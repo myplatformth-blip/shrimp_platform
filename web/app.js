@@ -7,6 +7,10 @@
   const money = (n) => '$' + n;
   const state = { product: null, qty: 1, method: 'pickup', slot: null, pay: 'later' };
 
+  // Photo for each pack ID; packs added later in admin get the default.
+  const PACK_PHOTOS = { p10: 'assets/shell.jpg', p20: 'assets/colony.jpg', bundle: 'assets/plants.jpg' };
+  const DEFAULT_PHOTO = 'assets/group.jpg';
+
   const product = () => C.products.find((p) => p.id === state.product) || C.products[0];
   const label = (list, id) => (list.find((o) => o.id === id) || list[0]).label;
   // "Pay now by card" only shows when that pack has a Stripe Payment Link.
@@ -41,7 +45,11 @@
       b.type = 'button';
       b.setAttribute('aria-pressed', String(on));
       b.disabled = p.stock <= 0;
-      b.append(el('span', 'tag', p.tag), el('span', 'name', p.name), el('span', 'desc', p.desc));
+      const photo = el('img', 'photo');
+      photo.src = PACK_PHOTOS[p.id] || DEFAULT_PHOTO;
+      photo.alt = '';
+      photo.loading = 'lazy';
+      b.append(photo, el('span', 'tag', p.tag), el('span', 'name', p.name), el('span', 'desc', p.desc));
       const bottom = el('span', 'bottom');
       bottom.append(el('span', 'price', money(p.price)),
         el('span', 'stock', p.stock > 0 ? p.stock + (p.stock === 1 ? ' pack left' : ' packs left') : 'Sold out'));
@@ -59,6 +67,10 @@
   function renderPills(group, list) {
     const box = document.querySelector('[data-group="' + group + '"]');
     box.replaceChildren();
+    if (list.length === 1) {   // nothing to choose, so show it as plain text
+      box.append(el('span', 'only', list[0].label));
+      return;
+    }
     list.forEach((o) => {
       const b = el('button', 'pill', o.label);
       b.type = 'button';
@@ -173,7 +185,7 @@
     $('#done-summary').textContent = (result.id ? 'Order ' + result.id + ': ' : '') +
       state.qty + ' × ' + product().name + ', ' +
       (state.method === 'delivery' ? 'delivery' : 'pickup') + ', ' + label(C.slots, state.slot) +
-      '. Total ' + money(result.total) + ', pay at pickup.';
+      '. Total ' + money(result.total) + ', pay with Zelle ' + (state.method === 'delivery' ? 'on delivery.' : 'at pickup.');
     $('#form-body').hidden = true;
     $('#done').hidden = false;
     $('#done').scrollIntoView();

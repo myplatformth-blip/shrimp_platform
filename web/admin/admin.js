@@ -91,7 +91,7 @@
       onchange: (e) => saveOrder(o.id, { status: e.target.value })
     }, STATUSES.map(([v, l]) => el('option', { value: v, selected: v === o.status }, l)));
 
-    const notes = el('textarea', { placeholder: 'Private notes (e.g. paid by Venmo)', 'aria-label': 'Notes' });
+    const notes = el('textarea', { placeholder: 'Private notes (e.g. Zelle received)', 'aria-label': 'Notes' });
     notes.value = o.notes || '';
     notes.addEventListener('change', () => saveOrder(o.id, { notes: notes.value }));
 
@@ -102,7 +102,7 @@
       el('div', { class: 'meta' },
         el('strong', {}, o.qty + ' × ' + o.product_name), el('br'),
         (o.method === 'delivery' ? 'Delivery: ' + o.address : 'Pickup'), el('br'),
-        '$' + o.total + ' · ' + (o.pay === 'card' ? 'card' : 'pay at pickup')),
+        '$' + o.total + ' · ' + (o.pay === 'card' ? 'card' : 'Zelle at handoff')),
       el('div', { class: 'meta' },
         el('a', { href: 'tel:' + o.phone }, o.phone), el('br'),
         o.rating ? el('span', { class: o.all_alive === 0 ? 'badge warn' : 'badge' }, stars(o.rating) + (o.all_alive === 0 ? ' · lost shrimp' : '')) : ''),

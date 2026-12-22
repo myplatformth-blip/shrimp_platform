@@ -48,9 +48,23 @@ wrangler pages dev --binding DEV_ADMIN=1 --binding PICKUP_ADDRESS="your address"
 `DEV_ADMIN=1` skips the admin login and must never be set on the live site.
 Opening `web/index.html` straight from disk shows the shop in demo mode (from `web/config.js`); nothing is saved.
 
-## Card payments
+## Search engines
 
-Create a Stripe Payment Link per pack, then paste it into the pack's "Stripe link" in the admin Stock tab.
+- `web/robots.txt` and `web/sitemap.xml` tell Google and Bing what to index. Add each new public page to the sitemap.
+- `web/404.html` is needed: without it, Cloudflare Pages answers every unknown address with the home page.
+- When you move to your own domain, replace `https://shrimp-platform.pages.dev` in `web/index.html`, `web/care/index.html`, `web/robots.txt` and `web/sitemap.xml`.
+- The pickup address must stay out of all public pages, including the structured data in `web/index.html`.
+
+## Photos and video
+
+The home page carousel is the list in `web/index.html` under `id="carousel"`; add a slide by copying an `<li>`.
+Files are in `web/assets/`. Keep photos about 1280 px wide and videos short, silent and under 3 MB.
+Pack photos are matched to pack IDs in `PACK_PHOTOS` in `web/app.js`.
+
+## Payments
+
+Customers pay with Zelle at pickup or delivery. Card payment is switched off: the server refuses it.
+To switch it on, add the `card` option to `pays` in both `functions/_lib/shop.js` and `web/config.js`, then create a Stripe Payment Link per pack, then paste it into the pack's "Stripe link" in the admin Stock tab.
 "Pay now by card" only appears for packs that have a link.
 
 ## Status
@@ -59,4 +73,4 @@ Create a Stripe Payment Link per pack, then paste it into the pack's "Stripe lin
 - [x] Shop name, pickup area, contact and tank info (exact address is texted, not shown on the site)
 - [x] Orders saved in D1, live stock, admin page, customer feedback
 - [ ] Cloudflare setup (steps above)
-- [ ] Stripe Payment Links
+- [ ] Card payments (off for now, see Payments)

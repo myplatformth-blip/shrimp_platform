@@ -29,9 +29,10 @@ window.SHOP_CONFIG = {
     { id: 'wed-pm', label: 'Wed 6–8 pm' }
   ],
 
+  // Card payment is off for now. To bring it back, add { id: 'card', label: 'Pay now by card' }
+  // here and in functions/_lib/shop.js; it then shows for packs that have a Stripe link.
   pays: [
-    { id: 'later', label: 'Pay at pickup (cash, Venmo, Zelle)' },
-    { id: 'card',  label: 'Pay now by card' }
+    { id: 'later', label: 'Zelle at pickup or delivery' }
   ],
 
   // Live API. Set to '' to run in demo mode where nothing is saved.

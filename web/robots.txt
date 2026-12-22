@@ -1,0 +1,8 @@
+# /admin/ and /feedback/ are kept out of search by their noindex tags.
+# Don't disallow them here: a blocked page's noindex tag can't be read.
+User-agent: *
+Disallow: /api/
+# The shop page needs this to show products when Google renders it.
+Allow: /api/shop
+
+Sitemap: https://shrimp-platform.pages.dev/sitemap.xml
