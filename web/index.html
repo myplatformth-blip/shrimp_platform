@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Buddy · Blue Dream shrimp, home-bred in Burbank</title>
+<meta name="description" content="Hand-picked Blue Dream Neocaridina shrimp, bred in Burbank, CA. Reserve online and pick up locally.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap header">
+  <a class="brand" href="#top">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14c2-6 9-9 15-6"/><path d="M19 8c1 3-1 7-5 9-3 1.5-6 1-8-1"/><path d="M6 16l-3 3M9 17l-1 4"/><circle cx="17" cy="9" r="1"/></svg>
+    <span>Your Buddy</span>
+  </a>
+  <nav class="nav">
+    <a href="#shop">Shop</a>
+    <a href="#how">How pickup works</a>
+    <a href="#care">Shrimp care</a>
+    <a class="btn btn-sm" href="#order">Order now</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="wrap hero">
+  <div class="hero-text">
+    <p class="eyebrow">Home-bred in Burbank, CA</p>
+    <h1>Deep-blue shrimp, ready for your tank today.</h1>
+    <p class="lead">Blue Dream Neocaridina raised in a planted tank in Burbank. Hand-picked for color, bagged on the spot, and picked up locally, with no shipping stress.</p>
+    <div class="row">
+      <a class="btn" href="#order">Reserve shrimp for pickup</a>
+      <a class="btn btn-outline" href="#shop">See what's in stock</a>
+    </div>
+  </div>
+  <div class="hero-photos">
+    <img class="wide" src="assets/closeup.jpg" alt="Close-up of a Blue Dream shrimp">
+    <img src="assets/colony.jpg" alt="The shrimp colony on white gravel">
+    <img src="assets/plants.jpg" alt="Shrimp among live plants">
+  </div>
+</section>
+
+<section id="shop" class="band">
+  <div class="wrap">
+    <h2>In stock</h2>
+    <p class="sub">Pick a pack below, then choose a pickup time.</p>
+    <div class="cards" id="products"></div>
+  </div>
+</section>
+
+<section id="order" class="wrap order">
+  <form class="panel" id="order-form" novalidate>
+    <div id="form-body">
+      <h2>Reserve your shrimp</h2>
+
+      <p class="label">How many packs?</p>
+      <div class="row qty">
+        <button type="button" class="round" id="dec" aria-label="One fewer">−</button>
+        <span id="qty">1</span>
+        <button type="button" class="round" id="inc" aria-label="One more">+</button>
+        <span class="muted">× <span id="qty-name"></span></span>
+      </div>
+
+      <p class="label">Pickup or delivery</p>
+      <div class="row pills" data-group="method"></div>
+
+      <p class="label">Choose a time</p>
+      <div class="row pills" data-group="slot"></div>
+
+      <div class="fields">
+        <label>Your name<input type="text" name="name" placeholder="First name" required autocomplete="given-name"></label>
+        <label>Phone (for pickup texts)<input type="tel" name="phone" placeholder="(818) 555-0100" required autocomplete="tel"></label>
+      </div>
+
+      <p class="label">Payment</p>
+      <div class="row pills" data-group="pay"></div>
+
+      <p class="error" id="error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-block" id="submit">Reserve</button>
+    </div>
+
+    <div id="done" hidden>
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>
+      <h2 id="done-title">You're booked!</h2>
+      <p class="lead" id="done-summary"></p>
+      <p class="lead">We'll text you the exact pickup address in East Burbank (91501) to confirm your time. Bring a small cooler or box to keep the bag stable on the drive home.</p>
+      <button type="button" class="btn btn-outline" id="again">Make another order</button>
+    </div>
+  </form>
+
+  <aside class="summary" aria-live="polite">
+    <p class="eyebrow light">Your order</p>
+    <p class="summary-title" id="s-title"></p>
+    <p class="summary-meta" id="s-meta"></p>
+    <div class="line"><span>Shrimp</span><span id="s-sub"></span></div>
+    <div class="line"><span>Delivery</span><span id="s-fee"></span></div>
+    <div class="line total"><span>Total</span><span id="s-total"></span></div>
+    <p class="summary-note">Live arrival guaranteed at handoff. Sales tax included.</p>
+  </aside>
+</section>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <h2>How pickup works</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><strong>Reserve online</strong><span>Pick your pack and a time slot. No payment needed to hold it.</span></li>
+      <li><span class="num">2</span><strong>We hand-pick</strong><span>Shrimp are caught and bagged with tank water and air right before you arrive.</span></li>
+      <li><span class="num">3</span><strong>Pick up in East Burbank</strong><span>We text you the exact address after you book. Delivery available within 10 miles of Burbank.</span></li>
+      <li><span class="num">4</span><strong>Acclimate at home</strong><span>Follow the printed guide in your bag. Questions? Text us anytime.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="care" class="wrap care">
+  <div>
+    <h2>Shrimp care basics</h2>
+    <p class="lead">Blue Dreams are hardy and great for beginners. They graze on algae and biofilm, breed on their own, and do best in a cycled, planted tank without large fish.</p>
+  </div>
+  <div class="params">
+    <div><small>Our tank</small><b>20 gal, planted</b></div>
+    <div><small>Species</small><b>Neocaridina davidi</b></div>
+    <div><small>Bred in</small><b>Burbank, CA</b></div>
+    <div><small>Pickup</small><b>East Burbank</b></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap row between">
+    <span><strong>Your Buddy</strong> · Pickup in East Burbank, CA 91501</span>
+    <span>Questions? Text Tymur: <a href="sms:+18189609642" style="color:#FFFFFF">(818) 960-9642</a></span>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

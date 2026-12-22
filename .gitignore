@@ -1,0 +1,7 @@
+.DS_Store
+untitled folder/
+clients/
+node_modules/
+.env
+.env.*
+.wrangler/
