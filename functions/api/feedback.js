@@ -1,6 +1,7 @@
 // GET  /api/feedback?t=TOKEN : order summary for the feedback page
 // POST /api/feedback         : save the customer's rating (one per order, can be updated)
 import { json, bad, readJson, cleanText } from '../_lib/shop.js';
+import { notifyAdmins, adminUrl } from '../_lib/telegram.js';
 
 async function findOrder(env, token) {
   if (!token || token.length > 64) return null;
@@ -18,7 +19,8 @@ export async function onRequestGet({ request, env }) {
   return json({ name: order.name, item: order.qty + ' × ' + order.product_name, feedback: existing || null });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const body = await readJson(request);
   if (!body) return bad('Invalid request.');
   const order = await findOrder(env, String(body.t ?? ''));
@@ -34,6 +36,16 @@ export async function onRequestPost({ request, env }) {
      ON CONFLICT (order_id) DO UPDATE SET rating = excluded.rating, all_alive = excluded.all_alive,
        comment = excluded.comment, created_at = excluded.created_at`
   ).bind(order.id, rating, allAlive, comment, new Date().toISOString()).run();
+
+  if (rating <= 3 || allAlive === 0) {
+    notifyAdmins(context, [
+      '⚠️ Feedback needs a reply: order ' + order.id,
+      '★'.repeat(rating) + '☆'.repeat(5 - rating) + (allAlive === 0 ? ' · lost some shrimp' : ''),
+      order.name + ' · ' + order.qty + ' × ' + order.product_name,
+      comment ? '"' + comment + '"' : '',
+      adminUrl(request)
+    ].filter(Boolean).join('\n'));
+  }
 
   return json({ ok: true });
 }

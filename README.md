@@ -35,6 +35,18 @@ Runs free on Cloudflare Pages with a D1 (SQLite) database.
    - `PICKUP_ADDRESS` = the full pickup address (only shown in admin texts, never on the public site)
 6. Redeploy (push any commit or press Retry deployment).
 
+## Telegram alerts
+
+Every new order is posted to the admins' Telegram group (item, total, pickup or delivery, time, name, phone,
+a sold-out warning and a link to /admin). Ratings of 3 stars or less, or "lost some shrimp", are posted too.
+
+1. In Telegram, open @BotFather, send `/newbot`, pick a name, copy the token.
+2. Create a group with both admins and add the bot to it. Send any message in the group (e.g. `hi`).
+3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser and copy `"chat":{"id":-100…}`.
+4. Pages project → Settings → Variables and Secrets, add as Secrets: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Redeploy.
+
+Until both secrets are set, alerts are simply skipped. A Telegram outage never blocks an order.
+
 ## Run it locally
 
 ```sh

@@ -1,7 +1,9 @@
 // POST /api/orders: save a reservation and take the packs out of stock.
 import { SHOP, json, bad, readJson, cleanText, orderId } from '../_lib/shop.js';
+import { notifyAdmins, adminUrl } from '../_lib/telegram.js';
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const body = await readJson(request);
   if (!body) return bad('Invalid request.');
 
@@ -54,6 +56,17 @@ export async function onRequestPost({ request, env }) {
     await env.DB.prepare('UPDATE products SET stock = stock + ? WHERE id = ?').bind(qty, product.id).run();
     throw err;
   }
+
+  const left = product.stock - qty;
+  notifyAdmins(context, [
+    '🦐 New order ' + order.id,
+    qty + ' × ' + product.name + ' · $' + order.total,
+    (method.id === 'delivery' ? 'Delivery: ' + address : 'Pickup') + ' · ' + slot.label,
+    name + ' · ' + phone,
+    'Pay: ' + pay.label,
+    left <= 1 ? '⚠️ ' + (left <= 0 ? 'Now sold out: ' : 'Only 1 left: ') + product.name : '',
+    adminUrl(request)
+  ].filter(Boolean).join('\n'));
 
   return json({
     id: order.id,
