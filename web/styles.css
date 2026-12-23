@@ -73,6 +73,8 @@ img { display: block; max-width: 100%; }
 .card { text-align: left; font: inherit; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 8px; padding: 0 20px 20px; overflow: hidden; border-radius: 18px; background: var(--ground); border: 2px solid transparent; }
 .card .photo { width: calc(100% + 40px); max-width: none; margin: 0 -20px 10px; aspect-ratio: 16 / 10; object-fit: cover; }
 .card:not([disabled]):hover { border-color: var(--blue); }
+.gift-link { text-decoration: none; }
+.gift-link:hover { color: var(--ink); }
 .card[aria-pressed="true"] { background: var(--blue-tint); border-color: var(--blue); }
 .card[disabled] { opacity: .55; cursor: not-allowed; }
 .card .tag { font-size: 14px; font-weight: 600; color: var(--green); }
@@ -99,7 +101,7 @@ img { display: block; max-width: 100%; }
 .fields input:focus, .pill:focus-visible, .card:focus-visible, .btn:focus-visible, .round:focus-visible { outline: 3px solid #8E9DF5; outline-offset: 2px; }
 .error { color: #A12A2A; font-weight: 600; margin: 0 0 16px; }
 #done { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-#done[hidden] { display: none; }
+#done[hidden], .btn[hidden] { display: none; }
 #done h2 { margin: 0; }
 #done .lead { margin: 0; }
 

@@ -17,6 +17,7 @@ Runs free on Cloudflare Pages with a D1 (SQLite) database.
 ## How it works
 
 - The shop reads live products and stock from `/api/shop` and saves reservations through `/api/orders`, which takes the packs out of stock.
+- `/gift/` sells the Lucky Shrimp gift card, a product with the ID `gift`. In admin → Stock, press "Add the gift card" and Save. The card and its page show only while it is Visible and has stock.
 - `/admin/` lists orders, changes status, edits stock and prices, and opens Messages with ready-to-send texts (confirmation with the pickup address, "ready", feedback link).
 - Cancelling an order or marking a no-show puts its packs back in stock.
 - After pickup, "Text feedback link" sends the customer to `/feedback/?t=…` for a 1–5 star rating and an "all shrimp alive?" check. Results show in the Feedback tab.

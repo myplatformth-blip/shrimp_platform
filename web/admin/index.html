@@ -44,7 +44,7 @@
   </section>
 
   <section id="tab-stock" role="tabpanel" hidden>
-    <p class="muted">Change price or stock and press Save on that row. Set stock to 0 to show "Sold out"; untick Visible to hide a pack.</p>
+    <p class="muted">Change price or stock and press Save on that row. Set stock to 0 to show "Sold out"; untick Visible to hide a pack. The gift card hides by itself when its stock is 0.</p>
     <div class="table-box">
       <table class="stock">
         <thead><tr><th>ID</th><th>Label</th><th>Name</th><th>Description</th><th>Price $</th><th>Stock</th><th>Order</th><th>Visible</th><th>Stripe link</th><th></th></tr></thead>
@@ -52,6 +52,7 @@
       </table>
     </div>
     <button type="button" class="btn btn-outline btn-sm" id="add-pack" style="margin-top:16px">Add a pack</button>
+    <button type="button" class="btn btn-outline btn-sm" id="add-gift" style="margin-top:16px" hidden>Add the gift card</button>
   </section>
 
   <section id="tab-feedback" role="tabpanel" hidden>

@@ -82,7 +82,7 @@
       ' is reserved for ' + o.slot_label + '.' +
       (o.method === 'pickup' && pickupAddress ? ' Pickup address: ' + pickupAddress + '.' : '') +
       ' Order ' + o.id + '. Text back if anything changes.';
-    const readyMsg = 'Hi ' + first + ', your shrimp are bagged and ready! See you at ' + o.slot_label + '.';
+    const readyMsg = 'Hi ' + first + ', your ' + (o.product_id === 'gift' ? 'gift envelope is' : 'shrimp are bagged and') + ' ready! See you at ' + o.slot_label + '.';
     const feedbackMsg = 'Thanks for getting shrimp from Your Buddy, ' + first + '! How are they doing? ' +
       'Tell us in 30 seconds: ' + location.origin + '/feedback/?t=' + o.feedback_token;
 
@@ -156,8 +156,19 @@
   async function loadStock() {
     const { products } = await api('products');
     $('#stock-rows').replaceChildren(...products.map((p) => stockRow(p, false)));
+    $('#add-gift').hidden = products.some((p) => p.id === 'gift');
   }
   $('#add-pack').addEventListener('click', () => $('#stock-rows').append(stockRow({ active: true }, true)));
+
+  // Fills in a row for the Lucky Shrimp gift card. Nothing is saved until Save is pressed.
+  $('#add-gift').addEventListener('click', () => {
+    $('#stock-rows').append(stockRow({
+      id: 'gift', tag: 'Gift', name: 'Lucky Shrimp gift card',
+      desc: 'A red envelope with a card for 10 shrimp and live plants. They collect them when their tank is ready.',
+      price: 48, stock: 5, sort: 10, active: true
+    }, true));
+    $('#add-gift').hidden = true;
+  });
 
   // ---- Tabs and refresh ----
   document.querySelectorAll('[role="tab"]').forEach((t) => t.addEventListener('click', () => {

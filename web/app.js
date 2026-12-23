@@ -11,7 +11,8 @@
   const PACK_PHOTOS = { p10: 'assets/shell.jpg', p20: 'assets/group.jpg', bundle: 'assets/plants.jpg' };
   const DEFAULT_PHOTO = 'assets/colony.jpg';
 
-  const product = () => C.products.find((p) => p.id === state.product) || C.products[0];
+  const packs = () => C.products.filter((p) => p.id !== 'gift');
+  const product = () => C.products.find((p) => p.id === state.product) || packs()[0];
   const label = (list, id) => (list.find((o) => o.id === id) || list[0]).label;
   // "Pay now by card" only shows when that pack has a Stripe Payment Link.
   const pays = () => C.pays.filter((o) => o.id !== 'card' || (product() && product().paymentLink));
@@ -29,17 +30,33 @@
   }
 
   function pickDefaults() {
-    if (!C.products.length) return;
-    const current = C.products.find((p) => p.id === state.product && p.stock > 0);
-    state.product = (current || C.products.find((p) => p.stock > 0) || C.products[0]).id;
+    if (!packs().length) return;
+    const current = packs().find((p) => p.id === state.product && p.stock > 0);
+    state.product = (current || packs().find((p) => p.stock > 0) || packs()[0]).id;
     if (!C.slots.some((s) => s.id === state.slot)) state.slot = C.slots[0].id;
     state.qty = Math.max(1, Math.min(state.qty, product().stock));
+  }
+
+  // The gift card has its own page and form. It shows only while cards are left.
+  function giftCard(p) {
+    const a = el('a', 'card gift-link');
+    a.href = '/gift/';
+    const photo = el('img', 'photo');
+    photo.src = 'assets/closeup.jpg';
+    photo.alt = '';
+    photo.loading = 'lazy';
+    const bottom = el('span', 'bottom');
+    bottom.append(el('span', 'price', money(p.price)),
+      el('span', 'stock', p.stock + (p.stock === 1 ? ' card left' : ' cards left')));
+    a.append(photo, el('span', 'tag', p.tag), el('span', 'name', p.name), el('span', 'desc', p.desc), bottom, el('span', 'cta', 'See the gift'));
+    return a;
   }
 
   function renderProducts() {
     const box = $('#products');
     box.replaceChildren();
     C.products.forEach((p) => {
+      if (p.id === 'gift') { if (p.stock > 0) box.append(giftCard(p)); return; }
       const on = p.id === state.product;
       const b = el('button', 'card');
       b.type = 'button';
@@ -98,7 +115,7 @@
   }
 
   function render() {
-    if (!C.products.length) {
+    if (!packs().length) {
       $('#products').replaceChildren(el('p', 'sub', 'New shrimp are growing. Check back soon!'));
       $('#order').hidden = true;
       return;
