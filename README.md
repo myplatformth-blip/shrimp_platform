@@ -27,7 +27,7 @@ Runs free on Cloudflare Pages with a D1 (SQLite) database.
 1. **Database:** Dashboard → Storage & Databases → D1 → Create, name it `shrimp_shop`. Open its Console and run the contents of `db/schema.sql`, then `db/seed.sql`.
 2. Put the new database ID into `wrangler.toml` (`database_id`), commit and push.
 3. **Site:** Workers & Pages → Create → Pages → Connect to Git → `shrimp_platform`. Framework: None, build command: empty, output directory: `web`.
-4. **Admin login:** Zero Trust → Access → Applications → Add → Self-hosted. Domain: your `*.pages.dev` site, paths `admin` and `api/admin`. Policy: Allow, emails = your email. Copy the Application Audience (AUD) tag.
+4. **Admin login:** Zero Trust → Access → Applications → Add → Self-hosted. Domains: `yourbuddyshrimp.com` and `shrimp-platform.pages.dev`, each with paths `admin` and `api/admin`. Policy: Allow, emails = your email. Copy the Application Audience (AUD) tag.
 5. **Variables:** Pages project → Settings → Variables and Secrets, add as Secrets:
    - `ADMIN_EMAILS` = your email (comma-separate several)
    - `ACCESS_TEAM_DOMAIN` = e.g. `yourteam.cloudflareaccess.com` (Zero Trust → Settings)
@@ -66,7 +66,8 @@ Opening `web/index.html` straight from disk shows the shop in demo mode (from `w
 
 - `web/robots.txt` and `web/sitemap.xml` tell Google and Bing what to index. Add each new public page to the sitemap.
 - `web/404.html` is needed: without it, Cloudflare Pages answers every unknown address with the home page.
-- When you move to your own domain, replace `https://shrimp-platform.pages.dev` in `web/index.html`, `web/care/index.html`, `web/robots.txt` and `web/sitemap.xml`.
+- The site's address is `https://yourbuddyshrimp.com`. It is written in `web/index.html`, `web/care/index.html`, `web/robots.txt`, `web/sitemap.xml` and `functions/_middleware.js`.
+- `functions/_middleware.js` redirects `shrimp-platform.pages.dev` and `www` there. `/api/` still answers on the old address.
 - The pickup address must stay out of all public pages, including the structured data in `web/index.html`.
 
 ## Photos

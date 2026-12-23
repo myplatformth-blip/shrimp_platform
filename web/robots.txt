@@ -5,4 +5,4 @@ Disallow: /api/
 # The shop page needs this to show products when Google renders it.
 Allow: /api/shop
 
-Sitemap: https://shrimp-platform.pages.dev/sitemap.xml
+Sitemap: https://yourbuddyshrimp.com/sitemap.xml
