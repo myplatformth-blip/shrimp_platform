@@ -45,6 +45,8 @@ a sold-out warning and a link to /admin). Ratings of 3 stars or less, or "lost s
 3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser and copy `"chat":{"id":-100…}`.
 4. Pages project → Settings → Variables and Secrets, add as Secrets: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Redeploy.
 
+To check the setup, open `/api/admin/telegram-test` while signed in to admin: it sends a test message and shows Telegram's answer.
+
 Until both secrets are set, alerts are simply skipped. A Telegram outage never blocks an order.
 
 ## Run it locally
